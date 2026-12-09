@@ -23,7 +23,7 @@
 
 ## Related homes
 
-- [Paper Robots](https://www.paperrobots.studio/): San’s illustrated essays and animated films.
+- [Paper Robots](https://www.sankala.me/paper-robots/): San’s illustrated essays and animated films (archived December 2026).
 - [Dyson Swarm](https://dysonswarm.com/): San’s space collection, including Another Sky.
 
 The personal pages are prerendered. Non-browser clients requesting rich essays

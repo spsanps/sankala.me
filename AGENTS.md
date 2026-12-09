@@ -1,5 +1,10 @@
 # Project continuity
 
+December 8, 2026: Paper Robots is archived. San asked to move paperrobots.studio into sankala.me with a tiny
+in-theme note (no more films). The site lives as static files in public/paper-robots/, built from the
+paper-robots-site repo with `SITE_BASE_PATH=/paper-robots SITE_INDEXABLE=1 npm run build` and copied from its dist/;
+paperrobots.studio 308-redirects here (expires 2027-09-06, auto-renew off).
+
 For work on San's online presence, branding, website positioning, newsletter, or
 YouTube channel, read `docs/online-presence-plan.md` for context and open items.
 

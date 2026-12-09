@@ -32,7 +32,7 @@ export const works = [
     url: '/notes/iros-2026-origami', topics: ['ai'], formats: ['writing'] },
   { slug: 'nobody-owes-anything-now', title: 'Nobody Owes Anything Now', date: 'October 2026', sortDate: '2026-10-03',
     url: '/notes/nobody-owes-anything-now', topics: ['worlds', 'ai'], formats: ['writing'], formatLabel: 'Poem' },
-  { slug: 'capricious-god', title: 'How to Please a Capricious God', date: 'September 8, 2026', sortDate: '2026-09-08', url: 'https://www.paperrobots.studio/films/capricious-god/', filmUrl: 'https://www.youtube.com/watch?v=wswbqJNMFBw', topics: ['ai'], formats: ['film'] },
+  { slug: 'capricious-god', title: 'How to Please a Capricious God', date: 'September 8, 2026', sortDate: '2026-09-08', url: 'https://www.sankala.me/paper-robots/films/capricious-god/', filmUrl: 'https://www.youtube.com/watch?v=wswbqJNMFBw', topics: ['ai'], formats: ['film'] },
   ...notesData.map(note => ({
     slug: note.slug, title: note.title, date: note.date, description: note.excerpt,
     url: note.externalUrl || note.essayRoute || `/notes/${note.slug}`,

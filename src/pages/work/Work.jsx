@@ -114,6 +114,6 @@ export default function Work({ preset = 'all' }) {
 
     {!visible.length && <div className="work-empty"><h2>Nothing matches “{query}”.</h2><p>Try another word, or show everything.</p><button type="button" onClick={() => update({ q: '', type: 'all' })}>Show all work</button></div>}
 
-    <aside className="index-footer"><p>Some of this also lives elsewhere: films at <a href="https://www.paperrobots.studio/">Paper Robots</a>, space experiments at <a href="https://dysonswarm.com/">Dyson Swarm</a>. Full publication details are in the <SiteLink href="/resume">CV</SiteLink>. You can also <a href="/feed.xml">follow by RSS</a>.</p></aside>
+    <aside className="index-footer"><p>Some of this also lives elsewhere: films in the <a href="https://www.sankala.me/paper-robots/">Paper Robots archive</a>, space experiments at <a href="https://dysonswarm.com/">Dyson Swarm</a>. Full publication details are in the <SiteLink href="/resume">CV</SiteLink>. You can also <a href="/feed.xml">follow by RSS</a>.</p></aside>
   </main>;
 }

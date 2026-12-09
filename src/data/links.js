@@ -1,1 +1,1 @@
-export const paperRobotsUrl = 'https://www.paperrobots.studio/';
+export const paperRobotsUrl = 'https://www.sankala.me/paper-robots/';

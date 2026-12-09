@@ -4,7 +4,15 @@
     { "source": "/worlds", "destination": "/lab", "permanent": true },
     { "source": "/notes/2", "destination": "/notes/startr-postmortem", "permanent": true },
     { "source": "/notes/1", "destination": "/essays/gpt7-will-have-arms", "permanent": true },
-    { "source": "/notes/5", "destination": "/notes/eai-challenge", "permanent": true }
+    { "source": "/notes/5", "destination": "/notes/eai-challenge", "permanent": true },
+    { "source": "/paper-robots", "destination": "/paper-robots/", "permanent": true },
+    { "source": "/paper-robots/films", "destination": "/paper-robots/films/", "permanent": true },
+    { "source": "/paper-robots/about", "destination": "/paper-robots/about/", "permanent": true },
+    { "source": "/paper-robots/essays", "destination": "/paper-robots/essays/", "permanent": true },
+    { "source": "/paper-robots/follow", "destination": "/paper-robots/follow/", "permanent": true },
+    { "source": "/paper-robots/films/capricious-god", "destination": "/paper-robots/films/capricious-god/", "permanent": true },
+    { "source": "/paper-robots/films/robotics-revolution", "destination": "/paper-robots/films/robotics-revolution/", "permanent": true },
+    { "source": "/paper-robots/essays/gpt7-will-have-arms", "destination": "/paper-robots/essays/gpt7-will-have-arms/", "permanent": true }
   ],
   "rewrites": [
     { "source": "/work", "destination": "/work/index.html" },

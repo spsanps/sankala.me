@@ -1,0 +1,8 @@
+# Paper Robots
+
+Illustrated essays and animated films about AI, robots, and possible futures. Written and made by San Kala.
+
+- [How to Please a Capricious God](https://www.sankala.me/paper-robots/films/capricious-god/): Animated film about the OpenAI–Hugging Face incident; script, chapters and sources.
+- [GPT-7 Will Have Arms](https://www.sankala.me/notes/gpt7-will-have-arms): The essay, on San Kala's site. Original essay December 2025.
+- [Film](https://www.youtube.com/watch?v=kzvqj4jurW0): The Coming Robotics Revolution, September 2026.
+- [Author](https://sankala.me/)
