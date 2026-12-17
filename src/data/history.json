@@ -1,6 +1,31 @@
 [
   {
     "year": "2026",
+    "title": "Bronze at the NeurIPS 2026 RealPDE competition",
+    "description": "I finished the development phase first on both tracks, steering a fleet of AI agents while I travelled to IROS in Pittsburgh. Every finalist was then retrained from scratch for the final ranking: [Chin](https://chin.bio) and I, as team AxisTilted2, placed third (tied, a bronze medal) on Track 2, test-time adaptation, and sixth (tied) on Track 1, sim-to-real. In December we gave an invited talk and two posters at the NeurIPS 2026 workshop.",
+    "id": "realpde",
+    "month": "December",
+    "location": "Online",
+    "category": "Competition",
+    "images": [],
+    "links": [
+      [
+        "/notes/its-just-possible",
+        "Read how"
+      ],
+      [
+        "/research#realpde-track2",
+        "Results and posters"
+      ],
+      [
+        "https://github.com/spsanps/realpde-axistilted2",
+        "See the code"
+      ]
+    ],
+    "date": "2026-12"
+  },
+  {
+    "year": "2026",
     "title": "Second place at the IROS 2026 Robotic Origami Challenge",
     "description": "I entered on my own, as team AxisTilted2. In the final in Pittsburgh, my policy folded the first two stages of a paper plane with two robot hands.",
     "id": "iros-2026",
@@ -18,23 +43,6 @@
       [
         "/notes/iros-2026-origami",
         "Read the essay"
-      ]
-    ],
-    "date": "2026-09"
-  },
-  {
-    "year": "2026",
-    "title": "First on both tracks of the NeurIPS 2026 RealPDE competition",
-    "description": "I finished the development phase first on both tracks, steering a fleet of AI agents while I travelled to IROS in Pittsburgh. The final phase retrains every finalist from scratch, and results come out on November 10.",
-    "id": "realpde",
-    "month": "September",
-    "location": "Online",
-    "category": "Competition",
-    "images": [],
-    "links": [
-      [
-        "/notes/its-just-possible",
-        "Read how"
       ]
     ],
     "date": "2026-09"

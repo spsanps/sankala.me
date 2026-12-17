@@ -11,5 +11,5 @@ export function Education() {
   return <div>{education.map(e => <article className="profile-row" key={e.institution}><span className="eyebrow">{e.date}</span><div><h3>{e.institution}</h3><p className="venue">{e.degree}</p><p>{e.detail}</p></div></article>)}</div>;
 }
 export function Honors() {
-  return <div>{honors.map(([year,title,detail]) => <article className="profile-row" key={title}><span className="eyebrow">{year}</span><div><h3>{title}</h3><p>{detail}</p></div></article>)}</div>;
+  return <div>{honors.map(({ id, year, title, detail }) => <article className="profile-row" key={id}><span className="eyebrow">{year}</span><div><h3>{title}</h3><p>{detail}</p></div></article>)}</div>;
 }

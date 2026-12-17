@@ -10,7 +10,7 @@ src/
       mosaic/                      the apse: laying engine, places, stills layout, live layer (worker), light
     about/                         personal background and project homes
     history/                       the complete milestone history (Timeline)
-    research/                      full publication details
+    research/                      research portfolio (/research): competition results, papers, talks, profile links
     resume/                        resume page
     projects/                      interactive projects and film channel
     writing/                       essay and personal-note index

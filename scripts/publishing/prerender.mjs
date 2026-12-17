@@ -9,10 +9,10 @@ const dist = resolve(root, 'dist');
 const shell = await readFile(resolve(dist, 'index.html'), 'utf8');
 await writeFile(resolve(dist, 'app.html'), shell);
 const template = shell.replace(/<title\b[^>]*>[\s\S]*?<\/title>/g, '').replace(/<meta[^>]+(?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/g, '');
-// /writing, /projects, /research, /notes and /lab are the Work page, filtered; they are prerendered
+// /writing, /projects, /notes and /lab are the Work page, filtered; they are prerendered
 // so old links load instantly, but only /work goes in the sitemap.
-const aliases = ['/writing', '/projects', '/notes', '/research', '/lab'];
-const paths = ['/', '/work', ...aliases, '/history', '/about', '/resume', '/notes/startr-postmortem', '/notes/zinify', '/notes/power-quality', '/notes/nobody-owes-anything-now', '/notes/its-just-possible', '/notes/iros-2026-origami', '/404'];
+const aliases = ['/writing', '/projects', '/notes', '/lab'];
+const paths = ['/', '/work', ...aliases, '/history', '/research', '/about', '/resume', '/notes/startr-postmortem', '/notes/zinify', '/notes/power-quality', '/notes/nobody-owes-anything-now', '/notes/its-just-possible', '/notes/iros-2026-origami', '/404'];
 const server = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom', ssr: { noExternal: ['react-helmet-async'], resolve: { externalConditions: ['module-sync'] } } });
 try {
   const { render } = await server.ssrLoadModule('/src/entry-server.jsx');

@@ -7,6 +7,8 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import handler from '../../api/og.js';
 import { works } from '../../src/data/work.js';
+import { honors, publications } from '../../src/data/profile.js';
+import { scholarUrl, orcidUrl } from '../../src/data/links.js';
 import milestones from '../../src/data/history.json' with { type: 'json' };
 import { coverLoaders } from '../../src/components/art/covers/registry.js';
 import { LINES as POEM_LINES, STANZAS as POEM_STANZAS } from '../../src/pages/notes/nobody-owes-anything-now/poem.js';
@@ -38,7 +40,7 @@ const TIMELESS = /\d{1,2}:\d{2}|UTC|\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b
 // Essays whose hand-made figure must mount: the route and the figure's canvas.
 const figures = [['/notes/startr-postmortem', '#game-figure canvas'], ['/notes/zinify', '#zfig canvas'], ['/notes/power-quality', '#scope canvas'], ['/notes/eai-challenge', '#fig-loop canvas'], [POEM, '.poem-figure canvas'], [ESSAY, '#flight canvas']];
 const writingCount = works.filter(work => work.formats.includes('writing')).length;
-const assets = new Set(['/documents/resume.pdf', '/essays/gpt7-will-have-arms.md', '/notes/eai-challenge.md', '/notes/zinify.md', '/notes/power-quality.md', '/notes/nobody-owes-anything-now.md', '/notes/its-just-possible.md', '/fonts/essays/provenance.json', '/toys/bee-sim/index.html', '/notes/iros-2026-origami.md']);
+const assets = new Set(['/documents/resume.pdf', '/essays/gpt7-will-have-arms.md', '/notes/eai-challenge.md', '/notes/zinify.md', '/notes/power-quality.md', '/notes/nobody-owes-anything-now.md', '/notes/its-just-possible.md', '/fonts/essays/provenance.json', '/toys/bee-sim/index.html', '/notes/iros-2026-origami.md', ...new Set(honors.flatMap(h => [...(h.links || []), ...(h.talk?.links || [])]).map(([href]) => href).filter(href => href.startsWith('/') && /\.[a-z0-9]+$/i.test(href)))]);
 const report = [];
 let browser;
 
@@ -135,13 +137,23 @@ try {
     await page.getByRole('button', { name: 'Show all work' }).click();
     await page.waitForFunction(count => document.querySelectorAll('[data-work]').length === count, works.length, { timeout: 5000 });
     assert.equal(await page.locator('[data-work]').count(), works.length, 'Reset clears all filters');
-    for (const [route, label, count] of [['/writing', 'Writing', writingCount], ['/projects', 'Projects', 3], ['/lab', 'Projects', 3], ['/research', 'Research', 3], ['/notes', 'All', works.length], ['/work#films', 'Films', 2]]) {
+    for (const [route, label, count] of [['/writing', 'Writing', writingCount], ['/projects', 'Projects', 3], ['/lab', 'Projects', 3], ['/work#research', 'Research', 3], ['/notes', 'All', works.length], ['/work#films', 'Films', 2]]) {
       await page.goto(origin + route, { waitUntil: 'networkidle' });
       await page.waitForFunction(n => document.querySelectorAll('[data-work]').length === n, count, { timeout: 5000 });
       assert.equal((await page.locator('h1').innerText()).trim(), 'Writing & Projects', `Old route shows the Writing & Projects page: ${route}`);
       assert.equal(await page.getByRole('button', { name: new RegExp('^' + label) }).getAttribute('aria-pressed'), 'true', `Old route is pre-filtered: ${route}`);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.sankala.me/work', `Old route points search engines at /work: ${route}`);
     }
+    // The Research page (/research): the full name, every profile, every result, paper and talk; the Work page's filter stays at /work.
+    await page.goto(origin + '/research', { waitUntil: 'networkidle' });
+    assert.equal((await page.locator('h1').innerText()).trim(), 'Sanjayan Pradeep Kumar Sreekala', 'Research page heading');
+    for (const href of [scholarUrl, orcidUrl, 'https://github.com/spsanps', '/resume']) assert.equal(await page.locator(`nav[aria-label="Profiles"] a[href="${href}"]`).count(), 1, `Research profile link: ${href}`);
+    assert.equal(await page.locator('[data-result]').count(), honors.filter(h => h.kind === 'competition').length, 'Every competition result on the Research page');
+    assert.equal(await page.locator('[data-paper]').count(), publications.length, 'Every paper on the Research page');
+    for (const id of ['zinify', 'power-quality', 'embodied-agents']) assert.equal(await page.locator(`#${id}`).count(), 1, `Old /research#${id} anchors land: ${id}`);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.sankala.me/research', 'Research page canonical');
+    await page.goto(origin + '/resume', { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('main a[href="/research"]').count(), 1, 'The CV links to the Research page');
     await page.goto(origin + '/notes/2', { waitUntil: 'networkidle' });
     assert.ok(page.url().endsWith('/notes/startr-postmortem'), 'Preserve numeric StartR URL');
     await page.goto(origin + '/history', { waitUntil: 'networkidle' });
@@ -251,6 +263,7 @@ try {
   assert.ok(feed.includes('https://www.sankala.me' + POEM + '<'), 'Poem in the RSS feed');
   assert.ok(sitemap.includes('https://www.sankala.me' + POEM + '<'), 'Poem in the sitemap');
   assert.ok(feed.includes('https://www.sankala.me' + IROS + '<') && sitemap.includes('https://www.sankala.me' + IROS + '<'), 'IROS essay in the RSS feed and sitemap');
+  assert.ok(sitemap.includes('<loc>https://www.sankala.me/research</loc>'), 'Research page in the sitemap');
 
   // The essay reaches crawlers whole: the prerendered page, its Markdown mirror, RSS, the sitemap and the crawler edition.
   const essayHtml = (await (await fetch(origin + ESSAY + '/')).text()).replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');

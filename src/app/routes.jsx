@@ -9,12 +9,13 @@ import History from '../pages/history/History';
 import About from '../pages/about/About';
 import Resume from '../pages/resume/Resume';
 import Work from '../pages/work/Work';
+import Research from '../pages/research/Research';
 import NotFound from '../pages/not-found/NotFound';
 
 export const routes = [
   { element: <PersonalLayout />, children: [
     { path: '/', element: <Home /> },
-    // One Work page; the old index routes show it pre-filtered, so their links keep working.
+    // One Work page; the old index routes show it pre-filtered, so their links keep working (/research is now its own page).
     { path: '/work', element: <Work /> },
     { path: '/notes', element: <Work /> },
     { path: '/writing', element: <Work preset="writing" /> },
@@ -31,7 +32,8 @@ export const routes = [
     // paint; the flight map's code and map data load only when the figure nears the screen.
     { path: '/notes/its-just-possible', element: <ItsJustPossibleEssay /> },
     { path: '/history', element: <History /> },
-    { path: '/research', element: <Work preset="research" /> },
+    // The research portfolio (owner's choice, December 2026). The Work page's research filter stays at /work?type=research.
+    { path: '/research', element: <Research /> },
     { path: '/about', element: <About /> },
     { path: '/resume', element: <Resume /> },
     { path: '/lab', element: <Work preset="projects" /> },
